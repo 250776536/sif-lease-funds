@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>融资租赁云平台 - 资金端系统全景介绍</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent-cyan: #64ffda;
+            --accent-purple: #c678dd;
+            --accent-green: #98c379;
+            --accent-red: #e06c75;
+            --accent-yellow: #e5c07b;
+            --accent-blue: #61afef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header */
+        .doc-header {
+            text-align: center;
+            padding: 60px 0 40px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .doc-header h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .doc-header .subtitle {
+            font-size: 1.1em;
+            color: var(--text-secondary);
+        }
+
+        .doc-header .meta {
+            margin-top: 16px;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+        }
+
+        /* Section */
+        h2 {
+            font-size: 1.7em;
+            color: var(--accent-cyan);
+            margin-top: 48px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: var(--accent-blue);
+            margin-top: 32px;
+            margin-bottom: 14px;
+        }
+
+        h4 {
+            font-size: 1.1em;
+            color: var(--accent-purple);
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        /* Blockquote */
+        blockquote {
+            background: var(--surface-color);
+            border-left: 4px solid var(--accent-cyan);
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        blockquote p {
+            margin: 0;
+            font-style: italic;
+            color: var(--text-primary);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 14px 0 14px 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        li::marker {
+            color: var(--accent-cyan);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 14px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--surface-color);
+            color: var(--accent-cyan);
+            font-weight: 600;
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        tr:hover td {
+            background: rgba(100, 255, 218, 0.04);
+        }
+
+        /* Code */
+        code {
+            font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+            background: var(--surface-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent-yellow);
+        }
+
+        pre {
+            background: var(--surface-color);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ASCII Art / Diagrams */
+        .ascii-diagram {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+            font-family: "JetBrains Mono", "Consolas", monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        /* Mermaid */
+        .mermaid {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 24px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Horizontal Rule */
+        hr {
+            border: none;
+            height: 1px;
+            background: var(--border-color);
+            margin: 40px 0;
+        }
+
+        /* Highlight tags */
+        .tag {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 500;
+            margin: 0 4px;
+        }
+
+        .tag-cyan { background: rgba(100, 255, 218, 0.1); color: var(--accent-cyan); border: 1px solid rgba(100, 255, 218, 0.3); }
+        .tag-purple { background: rgba(198, 120, 221, 0.1); color: var(--accent-purple); border: 1px solid rgba(198, 120, 221, 0.3); }
+        .tag-green { background: rgba(152, 195, 121, 0.1); color: var(--accent-green); border: 1px solid rgba(152, 195, 121, 0.3); }
+        .tag-red { background: rgba(224, 108, 117, 0.1); color: var(--accent-red); border: 1px solid rgba(224, 108, 117, 0.3); }
+        .tag-yellow { background: rgba(229, 192, 123, 0.1); color: var(--accent-yellow); border: 1px solid rgba(229, 192, 123, 0.3); }
+
+        /* Footer */
+        .doc-footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #484f58;
+        }
+
+        /* Print */
+        @media print {
+            body { background: white; color: black; }
+            .mermaid { background: white; border: 1px solid #ccc; }
+            pre, .ascii-diagram { background: #f5f5f5; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="doc-header">
+            <h1>融资租赁云平台 - 资金端系统全景介绍</h1>
+            <div class="subtitle">Funds-Mgt System Panoramic Analysis</div>
+        </div>
+
+        <hr>
+
+        <h2>一、系统定位：资金端到底是个啥？（大白话）</h2>
+        <p>在融资租赁公司里，业务分为两头：</p>
+        <ul>
+            <li><strong>资产端（租给谁）</strong>：把钱变成设备租给客户，赚取租金。</li>
+            <li><strong>资金端（钱哪来）</strong>：去银行、信托借钱，或者发债券、搞资产证券化（ABS）弄来钱。</li>
+        </ul>
+        <p>本文档所解析的 <code>sif_zj_*</code> 系列代码，就是<strong>专门管"钱哪来"和"怎么还"</strong>的系统。它要记录：</p>
+        <ul>
+            <li>我们欠了谁的钱</li>
+            <li>欠了多少</li>
+            <li>每个月该还多少利息</li>
+            <li>我们的资产包能不能卖给别人换钱</li>
+        </ul>
+        <blockquote>
+            <p><strong>一句话总结</strong>：资金端 = 找钱 + 管钱 + 还钱 + 卖资产换钱。</p>
+        </blockquote>
+
+        <h2>二、整体架构设计</h2>
+
+        <h3>2.1 技术栈全景</h3>
+        <div class="mermaid">
+flowchart TD
+    classDef default fill:none,stroke:#8892b0,stroke-width:2px,color:#ccd6f6;
+    classDef highlight fill:none,stroke:#64ffda,stroke-width:2px,color:#64ffda;
+    classDef db fill:none,stroke:#c678dd,stroke-width:2px,color:#c678dd;
+
+    subgraph "前端应用 (Vue3)"
+        UI["用户界面 (Element Plus / Vxe-table)"]:::default
+    end
+
+    subgraph "微服务基础设施层"
+        Gate["网关 Gateway\n(负责安保、限流、指路)"]:::highlight
+        Registry["Eureka 注册中心\n(微服务通讯录)"]:::default
+    end
+
+    subgraph "后端微服务群 (Spring Cloud)"
+        CRM["客户管理微服务\n(管人)"]:::default
+        Project["项目审批微服务\n(管事)"]:::default
+        Contract["合同管理微服务\n(管印章/文本)"]:::default
+        Fund["资金清算微服务\n(管钱)"]:::default
+        Risk["风控计算微服务\n(管风险)"]:::default
+        Workflow["工作流引擎微服务\n(管流程)"]:::default
+    end
+
+    subgraph "数据持久层"
+        DB[("业务数据库\n(MySQL / Oracle)")]:::db
+        Cache[("缓存\n(Redis)")]:::db
+    end
+
+    UI -->|发送 HTTP 请求| Gate
+    Gate -->|查通讯录| Registry
+    Gate -->|路由分发请求| CRM & Project & Contract & Fund & Risk & Workflow
+    CRM -.-> DB
+    Project -.-> DB
+    Contract -.-> DB
+    Fund -.-> DB
+    Risk -.-> DB
+    Workflow -.-> DB
+        </div>
+
+        <h3>2.2 前端技术栈</h3>
+        <table>
+            <tr><th>层级</th><th>技术选型</th><th>职责</th></tr>
+            <tr><td>框架</td><td>Vue 3</td><td>响应式前端框架</td></tr>
+            <tr><td>UI组件库</td><td>Element Plus</td><td>表单、按钮、弹窗等基础组件</td></tr>
+            <tr><td>表格引擎</td><td>Vxe-table</td><td>大数据量表格渲染、复杂交互</td></tr>
+            <tr><td>状态管理</td><td>Pinia / Vuex</td><td>全局状态共享</td></tr>
+            <tr><td>构建工具</td><td>Vite</td><td>项目打包与开发服务器</td></tr>
+            <tr><td>微前端</td><td>qiankun / single-spa</td><td>多团队独立部署与集成</td></tr>
+        </table>
+
+        <h3>2.3 后端技术栈</h3>
+        <table>
+            <tr><th>层级</th><th>技术选型</th><th>职责</th></tr>
+            <tr><td>开发框架</td><td>Spring Boot 2.x / Spring Cloud</td><td>微服务基础框架</td></tr>
+            <tr><td>服务注册</td><td>Eureka</td><td>服务发现与负载均衡</td></tr>
+            <tr><td>网关</td><td>Gateway (Koca Gate)</td><td>统一入口、鉴权、限流、路由</td></tr>
+            <tr><td>规则引擎</td><td>LiteFlow</td><td>业务流程编排与组件化</td></tr>
+            <tr><td>数据库</td><td>MySQL / Oracle</td><td>主业务数据持久化</td></tr>
+            <tr><td>缓存</td><td>Redis</td><td>热点数据缓存、分布式锁</td></tr>
+            <tr><td>工作流</td><td>Flowable / Activiti</td><td>审批流程引擎</td></tr>
+            <tr><td>消息队列</td><td>RabbitMQ / Kafka</td><td>异步解耦、事件驱动</td></tr>
+        </table>
+
+        <h2>三、资金端核心模块拆解</h2>
+        <p>资金端系统按照职责拆分成了三大核心工程：</p>
+
+        <h3>3.1 找钱的商务谈判部：<code>sif_zj_pcm</code></h3>
+        <p><span class="tag tag-cyan">PCM</span> = Project Contract Management（项目合同中台）</p>
+        <p>负责"谈合作、签合同"，管的是<strong>静态数据</strong>。</p>
+        <table>
+            <tr><th>功能模块</th><th>具体职责</th></tr>
+            <tr><td><strong>机构管理</strong></td><td>记录银行、信托等资金方的基本信息、联系人、评级等</td></tr>
+            <tr><td><strong>授信管理</strong></td><td>记录资金方给了我们多少借款额度、已用多少、剩余多少</td></tr>
+            <tr><td><strong>合同管理</strong></td><td>记录借款合同、资产转让协议、ABS发行协议等</td></tr>
+            <tr><td><strong>资产管理</strong></td><td>把租赁资产打包（Asset Pack），为资产证券化做准备</td></tr>
+        </table>
+
+        <h3>3.2 管钱的财务出纳部：<code>sif_zj_pdm</code></h3>
+        <p><span class="tag tag-purple">PDM</span> = Payment & Data Management（资金清算中台）</p>
+        <p>负责"真金白银的进出、算利息"，管的是<strong>动态账务</strong>。</p>
+        <table>
+            <tr><th>功能模块</th><th>具体职责</th></tr>
+            <tr><td><strong>提款管理</strong></td><td>合同签了，实际把钱提回来的操作</td></tr>
+            <tr><td><strong>成本计提</strong></td><td>每天算算今天该给银行多少利息、摊销多少费用</td></tr>
+            <tr><td><strong>还款管理</strong></td><td>按计划把本金和利息还给资金方</td></tr>
+            <tr><td><strong>资金头寸</strong></td><td>记录每一笔资金的流水，预测未来现金流</td></tr>
+        </table>
+
+        <h3>3.3 启动入口：<code>sif_zj_run</code></h3>
+        <p>这是一个"空壳"启动项目，把上面那些干活的模块（<code>pcm</code>、<code>pdm</code>等）打包在一起，启动成一个完整的"资金端微服务"跑在服务器上。</p>
+
+        <h2>四、前后端交互全链路（以"保存银行信息"为例）</h2>
+        <div class="mermaid">
+sequenceDiagram
+    participant 浏览器 as 💻 前端页面 (Vue3)
+    participant 网关 as 🚪 微服务网关
+    participant 资金大脑 as 🧠 资金端后端 (sif_zj_pcm)
+    participant 数据库 as 🗄 数据库 (MySQL)
+
+    浏览器->>浏览器: 业务员填写银行信息，点击保存
+    浏览器->>网关: 发送 HTTP 请求 (POST /api/IZjCrmCustInfoBiz/save)
+    网关->>资金大脑: 校验身份后，放行请求给资金端
+
+    rect rgb(30, 34, 40)
+        Note over 资金大脑: 开始后端处理逻辑
+        资金大脑->>资金大脑: 参数校验、数据转换 (DTO -> Entity)
+        资金大脑->>资金大脑: 业务规则校验（如：机构名称是否重复）
+        资金大脑->>数据库: 执行 INSERT/UPDATE SQL
+        数据库-->>资金大脑: 返回执行结果
+        资金大脑->>资金大脑: 记录操作日志、触发后续事件
+    end
+
+    资金大脑-->>网关: 返回 JSON 响应 (成功/失败)
+    网关-->>浏览器: HTTP 200 + 业务数据
+    浏览器->>浏览器: 渲染结果，提示"保存成功"
+        </div>
+
+        <h2>五、代码结构设计亮点</h2>
+
+        <h3>5.1 接口与实现分离 (<code>_interface</code> 文件夹)</h3>
+        <pre><code>sif_zj_pcm/              ← 实现层（干活的）
+├── src/main/java/...
+│   └── biz/...          ← 具体业务逻辑
+│
+sif_zj_pcm_interface/    ← 接口层（只定义契约）
+├── src/main/java/...
+│   ├── dto/             ← 数据传输对象（数据长什么样）
+│   ├── feign/           ← Feign 客户端接口（怎么调用我）
+│   └── constant/        ← 常量定义</code></pre>
+        <p><strong>设计好处</strong>：</p>
+        <ul>
+            <li>当别的微服务（比如项目审批模块）需要查资金数据时，只需要引入这个轻量级的 <code>interface</code> 包。</li>
+            <li><strong>避免了代码臃肿和循环依赖</strong>。</li>
+            <li>接口层不依赖任何 Spring 上下文，可以作为纯 API 契约被任意模块引用。</li>
+        </ul>
+
+        <h3>5.2 LiteFlow 规则引擎</h3>
+        <p>在后端的代码里，很多复杂的逻辑（比如"资产包结项"、"还款计划变更"）被拆成了一个个小的 <strong>Cmp</strong>（组件）。</p>
+        <pre><code>传统写法：
+  一个方法 500 行，if-else 嵌套 8 层，改一处崩三处。
+
+LiteFlow 写法：
+  校验组件 -> 计算组件 -> 持久化组件 -> 通知组件
+  每个组件 50 行，只做一件事。</code></pre>
+        <p><strong>核心优势</strong>：</p>
+        <table>
+            <tr><th>维度</th><th>传统硬编码</th><th>LiteFlow 组件化</th></tr>
+            <tr><td>扩展性</td><td>改代码、发版本</td><td>调整规则文件即可</td></tr>
+            <tr><td>复用性</td><td>复制粘贴</td><td>组件直接复用</td></tr>
+            <tr><td>可读性</td><td>圈复杂度爆炸</td><td>流水线一目了然</td></tr>
+            <tr><td>测试性</td><td>难以单元测试</td><td>每个组件独立测试</td></tr>
+        </table>
+
+        <h2>六、资金端六大核心板块</h2>
+        <p>从系统菜单路由（<code>funds-mgt.ts</code>）可以看出，整个资金端分为 <strong>6 大核心板块</strong>：</p>
+        <div class="ascii-diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                    资金端六大板块业务流                       │
+├─────────────────────────────────────────────────────────────┤
+│  ① 机构管理  →  ② 授信管理  →  ③ 资产管理                   │
+│       ↓              ↓              ↓                        │
+│  拉拢金主       看看能借多少     手里有什么筹码               │
+│       ↓              ↓              ↓                        │
+│  ④ 融资合同  →  ⑤ 资金清算  →  ⑥ 还款计划                   │
+│       ↓              ↓              ↓                        │
+│  签卖身契       拿钱+每天算账     按期还钱                    │
+└─────────────────────────────────────────────────────────────┘
+        </div>
+        <table>
+            <tr><th>序号</th><th>板块</th><th>负责系统</th><th>核心动作</th></tr>
+            <tr><td>1</td><td><strong>机构管理</strong></td><td>PCM</td><td>新建、编辑资金方（银行、信托）信息</td></tr>
+            <tr><td>2</td><td><strong>授信管理</strong></td><td>PCM</td><td>录入额度、占用、释放、查询</td></tr>
+            <tr><td>3</td><td><strong>资产管理</strong></td><td>PCM</td><td>租赁资产入池、筛选、打包、封包</td></tr>
+            <tr><td>4</td><td><strong>融资合同</strong></td><td>PCM</td><td>借款合同、资产转让协议的新建与审批</td></tr>
+            <tr><td>5</td><td><strong>资金清算</strong></td><td>PDM</td><td>提款申请、成本计提、付款核销</td></tr>
+            <tr><td>6</td><td><strong>还款计划</strong></td><td>PDM</td><td>生成计划、变更计划、执行还款</td></tr>
+        </table>
+
+        <h3>6.5 资金清算核心账务链路（图片10：Typora 流程图还原）</h3>
+        <p>在资金端 PDM 系统中，每一笔融资业务的资金流动都会经过以下核心账务节点，最终推送至财务总账系统（<code>sif_fl_fin</code>）：</p>
+        <div class="mermaid">
+flowchart TD
+    classDef default fill:none,stroke:#8892b0,stroke-width:2px,color:#ccd6f6;
+    classDef highlight fill:none,stroke:#64ffda,stroke-width:2px,color:#64ffda;
+    classDef box fill:none,stroke:#61afef,stroke-width:2px,color:#61afef;
+    classDef action fill:none,stroke:#e5c07b,stroke-width:2px,color:#e5c07b;
+    classDef endNode fill:none,stroke:#c678dd,stroke-width:2px,color:#c678dd;
+
+    A[[融资应收 Collection]]:::box -->|收款核销| B[生成还款计划 Repayment]:::highlight
+    B -->|合同签约推送| C[[应付款 Payable\n合同签约直接推送]]:::box
+    C -->|应付款申请通过| D[[融资付款 Payment]]:::box
+    D -->|付款核销| E[[成本计提 Accrual /\n费用摊销 Amortization]]:::box
+
+    B -.->|还款计划变更| F{审批}:::action
+    F -->|审批通过| G[[应付款 Payable]]:::box
+    G --> E
+
+    E --> H[[财务凭证推送\nTransactionFlow -> sif_fl_fin]]:::endNode
+        </div>
+        <p><strong>链路说明</strong>：</p>
+        <ol>
+            <li><strong>融资应收（Collection）</strong>：租赁业务产生的应收租金，进入资金端待收款池。</li>
+            <li><strong>收款核销</strong>：客户实际打款后，财务人员执行核销，系统根据核销金额<strong>生成还款计划</strong>。</li>
+            <li><strong>合同签约直接推送</strong>：部分业务（如银行借款）在合同签约时即直接生成应付款，无需等待收款。</li>
+            <li><strong>还款计划变更闭环</strong>（红框）：当发生提前还款、展期、调息时，变更需经审批通过后生成新的应付款，最终汇入成本计提节点。</li>
+            <li><strong>成本计提 / 费用摊销</strong>：系统按日/按月计算融资成本（利息）和费用摊销，生成准确的财务数据。</li>
+            <li><strong>财务凭证推送</strong>：所有资金清算结果最终通过 TransactionFlow 推送到财务总账系统 <code>sif_fl_fin</code>，完成业财一体化闭环。</li>
+        </ol>
+
+        <h2>七、核心链路图解：一笔借款的完整生命周期</h2>
+        <div class="mermaid">
+sequenceDiagram
+    participant 机构 as 1.机构管理
+    participant 授信 as 2.授信管理
+    participant 合同 as 4.借款合同
+    participant 提款 as 5.提款申请
+    participant 计提 as 5.成本计提
+    participant 还款 as 6.还款与应付
+
+    Note over 机构: 业务员新建【招商银行】并开户
+    机构->>授信: 录入招行给了【1个亿】额度
+    授信->>合同: 业务员发起一笔【1000万】的借款合同
+    Note over 合同: 审批通过，底层自动扣减1000万额度
+    合同->>提款: 财务发起提款，1000万真金白银到账
+    Note over 提款: 提款成功，生成【还款计划表】
+
+    loop 每天半夜跑批 (定时任务)
+        提款->>计提: 计提引擎根据利率公式，生成当天利息账单
+    end
+
+    计提->>还款: 到了还款日，生成【应付账单】
+    Note over 还款: 财务在【付款管理】执行打款，完成核销
+        </div>
+
+        <h2>八、硬核机制：新老划断与账务隔离</h2>
+
+        <h3>8.1 核心原则</h3>
+        <p>在资金端系统里，一旦财务出纳把钱打给了银行（<strong>已核销 / 已记账</strong>），这笔账在数据库里就像被<strong>焊死</strong>了一样，<strong>绝对不允许被修改或删除</strong>。</p>
+
+        <h3>8.2 什么情况下需要变更？</h3>
+        <table>
+            <tr><th>变更类型</th><th>触发场景</th><th>例子</th></tr>
+            <tr><td><strong>主动变更</strong></td><td>我们有钱了/没钱了</td><td>提前还款、展期</td></tr>
+            <tr><td><strong>被动变更</strong></td><td>外部环境变化</td><td>央行宣布 LPR 降息，浮动利率合同必须跟着降（批量调息）</td></tr>
+            <tr><td><strong>协商变更</strong></td><td>线下谈好了新方案</td><td>导入新的还款计划覆盖原方案（自定义变更）</td></tr>
+        </table>
+
+        <h3>8.3 系统处理原则</h3>
+        <blockquote>
+            <p><strong>"过去的账封存，未来的账重算，中间用新老版本交替"</strong></p>
+        </blockquote>
+
+        <h3>8.4 闭环执行图解</h3>
+        <div class="mermaid">
+flowchart TD
+    classDef defaultNode fill:none,stroke:#8892b0,stroke-width:2px,color:#ccd6f6;
+    classDef highlightNode fill:none,stroke:#c678dd,stroke-width:2px,color:#c678dd;
+    classDef dangerNode fill:none,stroke:#e06c75,stroke-width:2px,color:#e06c75;
+    classDef successNode fill:none,stroke:#98c379,stroke-width:2px,color:#98c379;
+
+    subgraph TRIGGER["触发源"]
+        A1["手动发起-提前还款/展期"]:::defaultNode
+        A2["系统触发-批量调息(LPR变动)"]:::defaultNode
+    end
+
+    subgraph ENGINE["核心算账引擎"]
+        B["生成全新还款计划表(V2版本)"]:::highlightNode
+        B --> C{"扫描旧计划V1的每一期账单"}:::defaultNode
+
+        C --"第1~3期-已打款给银行(已核销/已记账)"--> D["账务隔离-绝对锁定"]:::successNode
+        D --> E["这部分历史利息和本金原封不动并入V2"]:::defaultNode
+
+        C --"第4~12期-还没到期(未核销)"--> F["冲销废弃(Recoil)"]:::dangerNode
+        F --> G["打上作废标记不再作为付款依据"]:::defaultNode
+        G --> H["重新计算-根据新本金/新利率<br/>生成第4~12期新账单"]:::highlightNode
+    end
+
+    subgraph APPROVAL["审批与生效"]
+        H --> I["业务员/复核岗审批"]:::defaultNode
+        I --"审批通过"--> J["版本切换-停用V1启用V2"]:::highlightNode
+        J --> K["明天的计提引擎开始按<br/>V2版本的新账单算利息"]:::successNode
+    end
+
+    A1 --> B
+    A2 --> B
+        </div>
+
+        <p><strong>关键设计细节</strong>：</p>
+        <ol>
+            <li><strong>版本控制</strong>：每一份还款计划都有版本号（V1、V2、V3...），历史版本永不下线，只是标记为"停用"。</li>
+            <li><strong>账务隔离</strong>：已核销的部分原封不动，这是财务审计的底线。</li>
+            <li><strong>冲销机制</strong>：未核销的部分作废（打上作废标记），重新计算。</li>
+            <li><strong>审批闭环</strong>：变更必须走审批流，审批通过后版本切换才生效。</li>
+        </ol>
+
+        <h2>九、硬核场景：资产证券化（ABS）闭环流程</h2>
+
+        <h3>9.1 ABS 是什么？</h3>
+        <blockquote>
+            <p>传统模式：用公司信用去银行借钱（流贷/保理）。<br>
+            <strong>ABS 高端玩法</strong>："我不用我的信用借钱，我把我未来能收到的租金，打包成一个理财产品，卖给市场上的投资人。"</p>
+        </blockquote>
+
+        <h3>9.2 ABS 四大阶段闭环</h3>
+        <div class="mermaid">
+flowchart TD
+    classDef default fill:none,stroke:#8892b0,stroke-width:2px,color:#ccd6f6;
+    classDef highlight fill:none,stroke:#64ffda,stroke-width:2px,color:#64ffda;
+    classDef danger fill:none,stroke:#e06c75,stroke-width:2px,color:#e06c75;
+    classDef warning fill:none,stroke:#e5c07b,stroke-width:2px,color:#e5c07b;
+    classDef success fill:none,stroke:#98c379,stroke-width:2px,color:#98c379;
+
+    subgraph "源头活水: 资产入池"
+        A[租赁核心系统]:::default -- 推送事件 --> B(AssetLeasePushEvent):::warning
+        B --> C[(资产池 t_zj_asset_lease)]:::highlight
+        C -. 状态: UNUSED .-> C
+    end
+
+    subgraph "精挑细选: 资产打包"
+        C -- 设置筛选条件 --> D[资产筛选引擎]:::default
+        D -- 挑出优质资产 --> E[创建资产包 Asset Pack]:::highlight
+        E --> F{发起封包审批流}:::warning
+        F -- 审批通过 --> G[底层资产上锁]:::danger
+        G -. 状态: PACKED .-> G
+    end
+
+    subgraph "包装上市: ABS 发行"
+        G --> H[新建 ABS 证券化项目]:::default
+        H --> I[切分蛋糕: 优先A/优先B/次级]:::highlight
+        I --> J[生成 转付计划 与 兑付计划]:::warning
+        J --> K[确认发行]:::highlight
+        K -. 状态: SECURITIZED .-> K
+    end
+
+    subgraph "收租与分赃: 存续期清算"
+        K --> L[底层客户按月交租金]:::default
+        L --> M[资产归集表 t_zj_asset_imputation]:::highlight
+        M --> N{比对: 实收租金 vs 兑付计划}:::warning
+        N -- 资金覆盖 --> O[按优先级给投资人派发本息]:::success
+    end
+        </div>
+
+        <h3>9.3 各阶段详解</h3>
+        <table>
+            <tr><th>阶段</th><th>名称</th><th>核心动作</th><th>状态流转</th></tr>
+            <tr><td><strong>阶段一</strong></td><td>源头活水</td><td>租赁核心系统推送资产到资金端资产池</td><td>UNUSED（未使用）</td></tr>
+            <tr><td><strong>阶段二</strong></td><td>精挑细选</td><td>按条件筛选优质资产，创建资产包，审批通过后封包</td><td>UNUSED → PACKED（已封包）</td></tr>
+            <tr><td><strong>阶段三</strong></td><td>包装上市</td><td>创建ABS项目，切分优先级，生成兑付计划，确认发行</td><td>PACKED → SECURITIZED（已证券化）</td></tr>
+            <tr><td><strong>阶段四</strong></td><td>收租与分赃</td><td>底层客户交租后，按优先级给投资人派发本息</td><td>存续期持续运转</td></tr>
+        </table>
+
+        <h3>9.4 ABS 架构设计要点</h3>
+        <ol>
+            <li><strong>资产隔离</strong>：入池资产与未入池资产严格分离，防止混同风险。</li>
+            <li><strong>真实出售</strong>：资产包封包后，法律意义上已"出售"给 SPV（特殊目的载体）。</li>
+            <li><strong>现金流归集</strong>：底层租金必须进入监管账户，按兑付计划自动分配。</li>
+            <li><strong>优先级分层</strong>：优先A档（最安全）、优先B档（次安全）、次级档（最先承担风险）。</li>
+        </ol>
+
+        <h2>十、前后端交互全链路（以"提款申请"为例）</h2>
+        <div class="mermaid">
+sequenceDiagram
+    participant 前端 as 💻 前端 (Vue3)
+    participant 网关 as 🚪 Gateway
+    participant PCM as 🧠 PCM (合同中台)
+    participant PDM as 🧮 PDM (清算中台)
+    participant DB as 🗄 数据库
+    participant MQ as 📨 消息队列
+
+    前端->>前端: 财务选择合同，填写提款金额、到账账户
+    前端->>网关: POST /api/fund/withdraw/apply
+    网关->>PCM: 路由到 PCM，校验合同状态、授信额度
+    PCM->>DB: 查询合同、额度占用情况
+    DB-->>PCM: 返回合同信息、剩余额度
+    PCM->>PCM: 校验：提款金额 ≤ 剩余额度？
+    PCM-->>网关: 校验通过，返回合同快照
+    网关->>PDM: 转发请求到 PDM，创建提款单
+    PDM->>DB: INSERT 提款申请单 (状态: 待审批)
+    DB-->>PDM: 返回单号
+    PDM->>MQ: 发送"提款申请创建"事件
+    MQ-->>Workflow: 触发审批工作流
+    PDM-->>网关: 返回申请结果
+    网关-->>前端: HTTP 200 + 单号
+    前端->>前端: 跳转至"提款申请列表"，状态：待审批
+
+    Note over MQ,Workflow: 审批通过后...
+    Workflow-->>PDM: 回调：审批通过
+    PDM->>DB: 更新状态：待放款
+    PDM->>MQ: 发送"待放款"通知
+        </div>
+
+        <h2>十一、系统全局架构总结</h2>
+        <div class="ascii-diagram">
+┌─────────────────────────────────────────────────────────────────────┐
+│                        融资租赁云平台全景                            │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│   ┌──────────────┐                      ┌──────────────┐           │
+│   │   租赁端      │◄──── 资产推送 ────►│   资金端      │           │
+│   │ (资产端系统)  │                      │ (Funds-Mgt)  │           │
+│   └──────────────┘                      └──────┬───────┘           │
+│                                                │                   │
+│                           ┌────────────────────┼────────────────┐  │
+│                           │                    │                │  │
+│                      ┌────▼────┐         ┌────▼────┐          │  │
+│                      │  PCM    │         │  PDM    │          │  │
+│                      │(合同中台)│◄───────►│(清算中台)│          │  │
+│                      └────┬────┘         └────┬────┘          │  │
+│                           │                   │                │  │
+│                      静态数据              动态账务             │  │
+│                  (机构/授信/合同)      (提款/计提/还款)         │  │
+│                           │                   │                │  │
+│                           └─────────┬─────────┘                │  │
+│                                     │                          │  │
+│                              ┌──────▼──────┐                   │  │
+│                              │ LiteFlow引擎 │                   │  │
+│                              │ (流程编排)   │                   │  │
+│                              └─────────────┘                   │  │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+        </div>
+
+        <h3>11.1 后端双引擎驱动</h3>
+        <table>
+            <tr><th>引擎</th><th>工程</th><th>职责</th><th>数据性质</th></tr>
+            <tr><td>🧠 <strong>PCM</strong></td><td><code>sif_zj_pcm</code></td><td>负责"谈合作"</td><td>静态数据（机构、授信、合同、资产池）</td></tr>
+            <tr><td>🧮 <strong>PDM</strong></td><td><code>sif_zj_pdm</code></td><td>负责"真金白银"</td><td>动态账务（提款、计提、核销）</td></tr>
+            <tr><td>✨ <strong>LiteFlow</strong></td><td>规则引擎</td><td>调度复杂业务</td><td>流程编排、组件复用</td></tr>
+        </table>
+
+        <h3>11.2 核心设计哲学</h3>
+        <ol>
+            <li><strong>新老划断，账务隔离</strong>：已核销的账 = 焊死的钢板，永不修改。</li>
+            <li><strong>版本化管理</strong>：每一次还款计划变更都生成新版本，历史可追溯。</li>
+            <li><strong>组件化编排</strong>：LiteFlow 把复杂业务拆成原子组件，像拼积木一样重组。</li>
+            <li><strong>接口隔离</strong>：<code>_interface</code> 模块让跨服务调用轻量化，杜绝循环依赖。</li>
+        </ol>
+
+        <h2>十二、在融资租赁生态中的位置</h2>
+        <p>在融资租赁业务生态中：</p>
+        <ul>
+            <li><strong>"租赁端"</strong> 负责对外出租资产赚取收益。</li>
+            <li><strong>"资金端"</strong> 则负责解决：
+                <ol>
+                    <li><strong>钱从哪儿来</strong>（融资）</li>
+                    <li><strong>借出的钱如何管控</strong>（同业拆出/投资）</li>
+                    <li><strong>整体公司的现金池调度和清算</strong></li>
+                </ol>
+            </li>
+        </ul>
+        <p>资金端系统是整个融资租赁云平台的<strong>"心脏供血系统"</strong>——没有它，租赁端赚的收益无法变现，业务规模无法扩张。</p>
+
+        <div class="doc-footer">
+            <p>融资租赁云平台 - 资金端系统全景介绍</p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            },
+            sequence: {
+                useMaxWidth: true,
+                diagramMarginX: 50,
+                diagramMarginY: 10,
+                boxTextMargin: 5,
+                noteMargin: 10,
+                messageMargin: 35,
+                mirrorActors: true,
+                bottomMarginAdj: 1
+            }
+        });
+    </script>
+</body>
+</html>
